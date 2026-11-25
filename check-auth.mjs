@@ -28,7 +28,7 @@ assert.match(login.headers.get('cache-control'),/no-store/);
 const data=await login.json(); assert.equal(data.user.name,'Admin'); assert.equal(data.token,undefined); assert.equal(data.expiresIn,3600);
 const cookie=header.split(';')[0], token=cookie.slice(cookie.indexOf('=')+1);
 await request('/me',{cookie});
-await request('/me',{token});
+await request('/me',{token});//dgyfgewfhewfwe
 await request('/mail/mailboxes',{method:'POST',cookie,requestOrigin:'https://attacker.invalid',status:403,body:{}});
 await request('/mail/mailboxes',{method:'POST',cookie,requestOrigin:null,status:403,body:{}});
 await request('/me',{token:token.slice(0,-10)+'tampered123',status:401});
